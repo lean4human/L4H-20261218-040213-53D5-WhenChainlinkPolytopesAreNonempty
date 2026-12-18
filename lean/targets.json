@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d7f966266207787ff1b9b16e20dd18f800e0970379e06cb9e6b00a15b56a7868",
-      "source": {
-        "revision": "fd09e0fc3582001e79166e5f54b22caa4bb3505f",
-        "path": "README.md",
-        "sha256": "f98159a0877d3f30c56c78cc56ad81fe23ad82065c672fbc9d0eea4fc621ae77",
-        "authors": [
-          "Ezgi Kantarcı Oğuz",
-          "Cem Yalım Özel",
-          "Mohan Ravichandran"
-        ],
-        "locator": "arXiv:2211.08382v1. Definition 3.1, page 6, and the paragraph immediately after Lemma 6.1, Section 6, page 16.",
-        "prior_credit": "The feasibility method is classical difference constraints via shortest paths. The trureturing shortlist note also records the connection between the least-point formula and Lindley’s recursion. The pinned trureturing proof at f756fd7a6fd9869b09ad875b9114a42b6a8d663d gives the cyclic block criterion and separately proves leastness. Priority for the explicit cyclic formulas remains unverified."
-      },
       "reading": {
         "en": {
           "statement": "**Original question.** For a composition $(a_1,\\ldots,a_s)$ of $n$, when is its chainlink polytope nonempty? The authors give $\\ell\\le n/s$ as a necessary condition.\n\n**Exact criterion.** Let $P(a,\\ell)$ consist of the real vectors $x$ satisfying $0\\le x_i\\le a_i$ and $x_i-x_{i+1}\\le a_i-\\ell$ for every $i$. The polytope $P(a,\\ell)$ is nonempty if and only if the full-cycle bound and all cyclic block bounds hold.\n\n$$\ns\\ell\\le\\sum_{i=0}^{s-1}a_i,\\qquad\nk\\ell\\le\\sum_{r=0}^{k}a_{i-r}\n\\quad(0\\le i<s,\\ 0\\le k<s).\n$$\n\nHere $k$ counts links, so the block ending at $i$ contains $k+1$ capacities, including $a_i$.\n\n**Companion least point.** When the bounds hold, the coordinatewise least feasible point is given by the following finite maximum.\n\n$$\nx_i^*=\\max_{0\\le k<s}\\left(k\\ell-\\sum_{r=1}^{k}a_{i-r}\\right).\n$$\n\nThe term at $k=0$ uses the empty sum and equals zero. The pinned proof establishes this formula separately from the nonemptiness equivalence.",
@@ -37,7 +23,45 @@
           "title": "链环多面体何时非空",
           "value": "该目标在原论文的平均值必要条件上加入每个循环区块的条件，从而给出充要判据。它明确了区块中容量的起止位置，也涵盖只有一个坐标的环。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The term k = 0 gives a_i ≥ 0 and the empty path gives zero. The term k = s − 1 sums all s capacities in a block, with multiplier s − 1. Extending a path of s − 1 links makes a full cycle, whose weight is nonpositive by the full-cycle bound. At s = 1 the successor equals the sole index, giving a_0 ≥ 0 and ℓ ≤ a_0 and allowing x_0 = 0.",
+        "correspondence": {
+          "conclusion": "Feasibility is equivalent to sℓ ≤ Σ_i a_i and kℓ ≤ Σ_{r=0}^k a_{i−r} at every endpoint i and length 0 ≤ k < s. The full-cycle bound is the paper's mean bound multiplied by the positive s.",
+          "correspondence": "Expanding membership in Upstream.lean's polytope turns its Nonempty predicate into the target's existential with the same three coordinate inequalities. The two right-hand conjuncts agree with nonempty_iff directly. The companion theorem isLeast_leastPoint proves the coordinatewise leastness of the witness separately.",
+          "definitions": "Apply the paper's Definition 3.1 bounds to the full polytope. Relabel paper coordinate j in {1,…,s} by i = j − 1 in Fin s. Fin addition by Fin.ofNat s 1 is the cyclic successor, and subtraction by Fin.ofNat s r is the r-th cyclic predecessor.",
+          "hypotheses": "The cycle length s is natural and nonzero, so s > 0. The target universally quantifies a : Fin s → ℝ and ℓ : ℝ, with real coordinates in the feasible witness. The block condition quantifies i : Fin s and natural k with k < s.",
+          "reviewer": "site-review-sSBsPkSM567GeqTMsNGsc_LvcmcwWIoNa9yPf2PCoAQ",
+          "scope": "The question concerns existence of a real point in the full chainlink polytope. The fixed-sum sections and dimensionality results of the paper are outside that question. The least point is a companion result.",
+          "source_statement": "Page 16 of arXiv:2211.08382v1 asks in the paragraph immediately after Lemma 6.1 when CL(a, ℓ) is nonempty and gives ℓ ≤ (Σ_i a_i)/s as necessary. The frozen README states the exact criterion developed in response."
+        },
+        "dependencies": "Summing the links around the cycle proves the full-cycle bound. Telescoping a k-link path and applying the endpoint box bounds proves each block bound. For the reverse implication, take the maximum over path weights of lengths 0 through s − 1 ending at each coordinate. The block bounds cap each maximum, and path extension with the full-cycle bound verifies every link. Upstream.lean's nonempty_iff implements these steps.",
+        "domains": "The paper uses positive integer composition parts. The extension takes arbitrary real capacities, with negative capacities forcing infeasibility and failing the k = 0 bound. The paper's introduction takes a nonnegative integer link number, Definition 3.1 takes ℓ ≥ 0, and Lemma 6.1 writes ℓ ∈ ℝ. The same difference inequalities and the proof apply for every real ℓ, including negative values.",
+        "evidence": {
+          "audit_sha256": "701359316b247a38969a01846f21ff7674f576868784a95211a825e3fdb591ce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "775603d143466417fb915165fe7802aa50b060a04eb6c9f87c7433a0ec27da69"
+        },
+        "nonvacuity": "For s = 2, a = (1/2, 3/2), and ℓ = 1, the point x = (0, 1/2) is feasible and the cycle bound is tight. For s = 3, a = (1, 1, 7), and ℓ = 3, the full-cycle bound is tight but the one-link block ending at index 1 requires 3 ≤ 2, so the polytope is empty.",
+        "preparer": "site-publication-fd09e0fc3582001e79166e5f54b22caa4bb3505f",
+        "reviewer": "site-review-sSBsPkSM567GeqTMsNGsc_LvcmcwWIoNa9yPf2PCoAQ",
+        "source_sha256": "f98159a0877d3f30c56c78cc56ad81fe23ad82065c672fbc9d0eea4fc621ae77",
+        "target_digest": "d7f966266207787ff1b9b16e20dd18f800e0970379e06cb9e6b00a15b56a7868"
+      },
+      "source": {
+        "authors": [
+          "Ezgi Kantarcı Oğuz",
+          "Cem Yalım Özel",
+          "Mohan Ravichandran"
+        ],
+        "locator": "arXiv:2211.08382v1. Definition 3.1, page 6, and the paragraph immediately after Lemma 6.1, Section 6, page 16.",
+        "path": "README.md",
+        "prior_credit": "The feasibility method is classical difference constraints via shortest paths. The trureturing shortlist note also records the connection between the least-point formula and Lindley’s recursion. The pinned trureturing proof at f756fd7a6fd9869b09ad875b9114a42b6a8d663d gives the cyclic block criterion and separately proves leastness. Priority for the explicit cyclic formulas remains unverified.",
+        "revision": "fd09e0fc3582001e79166e5f54b22caa4bb3505f",
+        "sha256": "f98159a0877d3f30c56c78cc56ad81fe23ad82065c672fbc9d0eea4fc621ae77"
+      },
+      "state": "ready",
+      "target_digest": "d7f966266207787ff1b9b16e20dd18f800e0970379e06cb9e6b00a15b56a7868"
     }
   }
 }
