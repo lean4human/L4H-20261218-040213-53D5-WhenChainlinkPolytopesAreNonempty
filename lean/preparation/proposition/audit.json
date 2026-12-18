@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest admitted cycle is s = 1. The zero-length path exists and successor wraps to the unique coordinate in that case.",
+      "clause": "positive-cycle-length",
+      "conclusion": "The equivalence is asserted for all positive cycle lengths, and the cycle bound can be divided by positive s to recover the paper's necessary average bound.",
+      "definitions": "A nonzero natural number is positive. Fin s indexes exactly s coordinates and uses arithmetic modulo s for this positive modulus.",
+      "dependencies": "Upstream.lean declares [NeZero s] at line 36 and uses it to show Finset.range s is nonempty when defining the path maximum at lines 47–49.",
+      "hypotheses": "The source's positive length agrees with a composition indexed by a_1 through a_s and with the paper's use of the average divided by s.",
+      "nonvacuity": "For every positive s choose all capacities and the link parameter to be zero. The all-zero vector satisfies every inequality with equality.",
+      "quantifiers": "The theorem ranges over every s : ℕ equipped with NeZero s, which supplies the condition s ≠ 0 before a, ℓ and x are introduced.",
+      "scope_and_credit": "This is the positive-length setting of Definition 3.1 and the paper's necessary mean bound after Lemma 6.1, with natural length made explicit in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative capacity makes its box interval empty and violates its k = 0 bound. With all capacities nonnegative and ℓ ≤ 0, x = 0 works and the bounds hold.",
+      "clause": "real-parameters",
+      "conclusion": "The same nonemptiness characterization holds throughout the real domain because the telescoping and finite-maximum arguments use only real arithmetic and order.",
+      "definitions": "The type Fin s → ℝ represents s real numbers indexed cyclically. The relevant box and link constraints are inequalities in the ordered field of real numbers.",
+      "dependencies": "Upstream.lean defines both polytope and pathValue over ℝ, and its cycle and path arguments require neither integral inputs nor a sign restriction on ℓ.",
+      "hypotheses": "Paper capacities are positive integers as composition parts. The README and target extend them to arbitrary reals and admit all real link parameters, as used in Lemma 6.1 for the link.",
+      "nonvacuity": "Fractional data occur in feasible instances. With a = (1/2, 3/2) and ℓ = 1 the point x = (0, 1/2) meets both box and link constraints.",
+      "quantifiers": "For each s, the target ranges over every real-valued capacity function and every real ℓ. Feasibility asks for one real-valued vector x.",
+      "scope_and_credit": "Definition 3.1 supplies the inequalities for composition capacities and ℓ ≥ 0. The unrestricted real formulation belongs to the frozen criterion and its upstream proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = s − 1 the successor is 0. For the singleton cycle the self-link gives 0 ≤ a_0 − ℓ, alongside the interval condition a_0 ≥ 0.",
+      "clause": "feasible-point",
+      "conclusion": "The existential is true exactly when the full polytope has a point, after shifting the paper's indexing by one. It agrees with Nonempty for the upstream set.",
+      "definitions": "The interval constraint splits into 0 ≤ x_i and x_i ≤ a_i. The remaining term is x_i minus its cyclic successor, bounded by a_i minus ℓ.",
+      "dependencies": "Upstream.lean lines 38–41 expand membership to precisely these inequalities, and lines 162–168 unpack Nonempty into a point and that membership proof.",
+      "hypotheses": "The box and link constraints use the same real a and ℓ at every index. Fin.ofNat s 1 represents the unit cyclic step and reduces to zero when s = 1.",
+      "nonvacuity": "For a = (1, 3) and ℓ = 2, x = (0, 1) is feasible. For the same capacities x = (0, 0) is inside the box and violates the link from index 0.",
+      "quantifiers": "One vector x must satisfy all three inequalities simultaneously for every coordinate i. The coordinate quantifier sits inside the existential.",
+      "scope_and_credit": "The constraints follow Definition 3.1 in the paper. The question after Lemma 6.1 asks about the full CL(a, ℓ) defined by those constraints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is admissible and makes the full path weight exactly zero. At s = 1 the full-cycle inequality is ℓ ≤ a_0.",
+      "clause": "full-cycle-bound",
+      "conclusion": "Summation gives 0 ≤ Σ_i a_i − sℓ and hence sℓ ≤ Σ_i a_i. In sufficiency this also makes the weight of a length-s path nonpositive.",
+      "definitions": "The cast (s : ℝ) counts the s links in real arithmetic, while ∑ i : Fin s, a i counts every capacity once.",
+      "dependencies": "Upstream.lean's cycle_bound_of_mem proves cancellation by reindexing the sum with cyclic successor. Its pathValue_full reindexes a full traversal by the s distinct residues.",
+      "hypotheses": "Cyclic successor permutes Fin s. For a feasible x, every link inequality is available with the same ℓ, so their sum has zero on the left.",
+      "nonvacuity": "With a = (1, 3) and ℓ = 2 the bound is tight and x = (0, 1) is feasible. With these capacities and ℓ > 2, summing the links precludes feasibility.",
+      "quantifiers": "For each choice of s, a and ℓ there is one full-cycle inequality. The sum index ranges over all coordinates in Fin s.",
+      "scope_and_credit": "This is the necessary bound in the paragraph after Lemma 6.1, multiplied by positive s. The README includes it as one conjunct of the exact criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 only a_i appears. At k = s − 1 all s capacities appear exactly once and the multiplier remains s − 1. At i = 0 the offset 1 wraps to index s − 1.",
+      "clause": "cyclic-block-bounds",
+      "conclusion": "Combining the bounds yields kℓ ≤ Σ_{r=0}^k a_{i−r}. Conversely each block bound caps the corresponding length-k path weight by a_i.",
+      "definitions": "Finset.range (k + 1) is the set of offsets 0 through k. The capacities are a_i back through a_{i−k} modulo s. The k links have origins i−k through i−1, and offset zero adds the endpoint capacity.",
+      "dependencies": "Upstream.lean's pathValue_le_of_mem iterates the link inequality. Its block_sum_succ adds the terminal capacity to the k predecessor capacities, and pathValue_succ extends a path by one link.",
+      "hypotheses": "Telescoping the k links gives x_i ≥ x_{i−k} + kℓ − Σ_{r=1}^k a_{i−r}. Feasibility gives x_{i−k} ≥ 0 and x_i ≤ a_i.",
+      "nonvacuity": "For a = (1, 1, 7) and ℓ = 3 the cycle inequality holds at equality, but k = 1 ending at i = 1 gives the false inequality 3 ≤ 2.",
+      "quantifiers": "Each endpoint i is in Fin s, and every natural k with k < s is covered, including zero. The sum uses exactly k + 1 offsets.",
+      "scope_and_credit": "The cyclic block bounds supplement the paper's necessary mean bound and are supplied by the frozen criterion and upstream nonempty_iff theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full-cycle argument covers extension of a maximizing path with k = s − 1, including the singleton case. The criterion includes equality in every inequality.",
+      "clause": "nonemptiness-equivalence",
+      "conclusion": "Necessity follows by summing all links and by bounding each path weight by its endpoint coordinate. For sufficiency put x_i = max_{0≤k<s} W_i(k). The zero-length path gives x_i ≥ 0, and the block bounds give x_i ≤ a_i. For a maximizing k at i, W_{i+1}(k+1) = x_i + ℓ − a_i. If k + 1 < s, this term is bounded by x_{i+1}. If k + 1 = s, the full-cycle bound makes the term nonpositive, so it is again bounded by x_{i+1}. This proves the link inequality.",
+      "definitions": "Write W_i(k) = kℓ − Σ_{r=1}^k a_{i−r}. This is the weight of the k-link path ending at i, and max_{0≤k<s} W_i(k) is the proposed feasible coordinate.",
+      "dependencies": "Compare Upstream.lean lines 92–118 and 162–176 for necessity and lines 120–157 for the constructed feasible point. Separately, pathValue_le_of_mem bounds each W_i(k) by every feasible coordinate, and isLeast_leastPoint at lines 178–187 takes their maximum to prove leastness.",
+      "hypotheses": "The forward direction starts from a feasible x and uses link cancellation and path telescoping. The reverse starts from both types of bounds, with s > 0 ensuring the maximum includes the path of length zero.",
+      "nonvacuity": "With a = (1/2, 3/2) and ℓ = 1 both sides hold via x = (0, 1/2). With a = (1, 1, 7) and ℓ = 3 both sides fail by the deficient two-capacity block.",
+      "quantifiers": "For each admissible s, a and ℓ the equivalence relates one existential feasibility assertion to the conjunction of the full-cycle inequality and all universally quantified block bounds.",
+      "scope_and_credit": "The target answers the paper's nonemptiness question after Lemma 6.1. The frozen README separately states the least feasible point formula proved by the pinned upstream companion theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "775603d143466417fb915165fe7802aa50b060a04eb6c9f87c7433a0ec27da69",
+  "repository": "lean4human/L4H-20261218-040213-53D5-WhenChainlinkPolytopesAreNonempty",
+  "reviewer_operation": "site-review-sSBsPkSM567GeqTMsNGsc_LvcmcwWIoNa9yPf2PCoAQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six findings cover the positive cycle length, real-valued inputs and witness, every feasibility inequality, the full-cycle bound, every block bound and both implications connecting the bounds to nonemptiness. These are the complete conditions in the README's exact criterion and in wishpool_target_prop. On composition data the criterion answers the question after Lemma 6.1, and the same proof covers the stated real extension. The finite maximum serves as a witness for sufficiency, and its coordinatewise leastness belongs to the separate upstream companion theorem.",
+  "source_digest": "f98159a0877d3f30c56c78cc56ad81fe23ad82065c672fbc9d0eea4fc621ae77",
+  "target_id": "proposition"
+}
