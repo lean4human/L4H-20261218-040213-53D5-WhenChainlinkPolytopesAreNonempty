@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-040213-53D5-WhenChainlinkPolytopesAreNonempty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "d7f966266207787ff1b9b16e20dd18f800e0970379e06cb9e6b00a15b56a7868",
+      "source": {
+        "revision": "fd09e0fc3582001e79166e5f54b22caa4bb3505f",
+        "path": "README.md",
+        "sha256": "f98159a0877d3f30c56c78cc56ad81fe23ad82065c672fbc9d0eea4fc621ae77",
+        "authors": [
+          "Ezgi Kantarcı Oğuz",
+          "Cem Yalım Özel",
+          "Mohan Ravichandran"
+        ],
+        "locator": "arXiv:2211.08382v1. Definition 3.1, page 6, and the paragraph immediately after Lemma 6.1, Section 6, page 16.",
+        "prior_credit": "The feasibility method is classical difference constraints via shortest paths. The trureturing shortlist note also records the connection between the least-point formula and Lindley’s recursion. The pinned trureturing proof at f756fd7a6fd9869b09ad875b9114a42b6a8d663d gives the cyclic block criterion and separately proves leastness. Priority for the explicit cyclic formulas remains unverified."
+      },
+      "reading": {
+        "en": {
+          "statement": "**Original question.** For a composition $(a_1,\\ldots,a_s)$ of $n$, when is its chainlink polytope nonempty? The authors give $\\ell\\le n/s$ as a necessary condition.\n\n**Exact criterion.** Let $P(a,\\ell)$ consist of the real vectors $x$ satisfying $0\\le x_i\\le a_i$ and $x_i-x_{i+1}\\le a_i-\\ell$ for every $i$. The polytope $P(a,\\ell)$ is nonempty if and only if the full-cycle bound and all cyclic block bounds hold.\n\n$$\ns\\ell\\le\\sum_{i=0}^{s-1}a_i,\\qquad\nk\\ell\\le\\sum_{r=0}^{k}a_{i-r}\n\\quad(0\\le i<s,\\ 0\\le k<s).\n$$\n\nHere $k$ counts links, so the block ending at $i$ contains $k+1$ capacities, including $a_i$.\n\n**Companion least point.** When the bounds hold, the coordinatewise least feasible point is given by the following finite maximum.\n\n$$\nx_i^*=\\max_{0\\le k<s}\\left(k\\ell-\\sum_{r=1}^{k}a_{i-r}\\right).\n$$\n\nThe term at $k=0$ uses the empty sum and equals zero. The pinned proof establishes this formula separately from the nonemptiness equivalence.",
+          "title": "When Chainlink Polytopes Are Nonempty",
+          "value": "The target converts the source’s necessary average bound into an exact test by adding every cyclic block bound. It specifies where the capacities in each block begin and end and includes singleton cycles."
+        },
+        "zh": {
+          "statement": "**原论文的问题。** 给定 $n$ 的一个有序拆分 $(a_1,\\ldots,a_s)$，对应的链环多面体何时非空？作者给出必要条件 $\\ell\\le n/s$。\n\n**充要条件。** 设 $P(a,\\ell)$ 由满足以下条件的实向量 $x$ 组成。对每个 $i$，都要求 $0\\le x_i\\le a_i$ 和 $x_i-x_{i+1}\\le a_i-\\ell$。多面体 $P(a,\\ell)$ 非空，当且仅当下列整环不等式和全部循环区块不等式成立。\n\n$$\ns\\ell\\le\\sum_{i=0}^{s-1}a_i,\\qquad\nk\\ell\\le\\sum_{r=0}^{k}a_{i-r}\n\\quad(0\\le i<s,\\ 0\\le k<s).\n$$\n\n这里 $k$ 计数链环中的连接步数，所以在 $i$ 处结束的区块含有 $k+1$ 个容量，包括 $a_i$。\n\n**逐坐标最小可行点。** 上述不等式成立时，逐坐标最小可行点由下列有限最大值给出。\n\n$$\nx_i^*=\\max_{0\\le k<s}\\left(k\\ell-\\sum_{r=1}^{k}a_{i-r}\\right).\n$$\n\n当 $k=0$ 时求和为空，该项等于零。固定版本中另有这条公式的证明。",
+          "title": "链环多面体何时非空",
+          "value": "该目标在原论文的平均值必要条件上加入每个循环区块的条件，从而给出充要判据。它明确了区块中容量的起止位置，也涵盖只有一个坐标的环。"
+        }
+      }
+    }
+  }
 }
